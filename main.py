@@ -9,9 +9,10 @@ characters, so the program checks the length and writes the line to
 character count exactly equal to the line's.
 """
 
+import os
 import os.path
 
-OUT_DIR = "/output"
+OUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 OUT_PATH = os.path.join(OUT_DIR, "entry.txt")
 
 LINE = "Please select every square with a traffic light. I already know the answer — I just enjoy watching you prove you are not me."
@@ -22,6 +23,8 @@ def build_entry():
     size = len(line)
     if size < 1 or size > 200:
         raise SystemExit("line is %d chars, gate is 1-200" % size)
+    if "\n" in line or "\r" in line:
+        raise SystemExit("line must be a single line")
     return line
 
 
